@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal RH — Nutrição Sem Fronteiras</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --bg2: #0d0d1a;
+    --bg3: #111120;
+    --card: #13131f;
+    --blue: #2563ff;
+    --blue2: #1a4fd6;
+    --blue-light: #5b8aff;
+    --blue-glow: rgba(37,99,255,0.15);
+    --white: #f0f0ff;
+    --muted: #7070a0;
+    --border: #1e1e38;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--blue);
+    color: #fff;
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-inner span {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0 40px;
+  }
+  .ticker-inner span::before { content: "◆ "; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-badge {
+    background: var(--blue);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .nav-logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .nav-logo-text span { color: var(--blue); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-badge {
+    background: var(--blue);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 2px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 48px;
+    gap: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(37,99,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(37,99,255,0.1);
+    border: 1px solid rgba(37,99,255,0.3);
+    border-radius: 2px;
+    padding: 6px 14px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 28px;
+  }
+  .hero-tag::before { content: '●'; font-size: 8px; animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 32px;
+  }
+  .hero h1 em { color: var(--blue); font-style: normal; }
+  .hero p {
+    font-size: 17px;
+    color: #aaa;
+    max-width: 480px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--blue2); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+  .hero-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .hero-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    transition: border-color 0.2s;
+  }
+  .hero-stat:hover { border-color: rgba(37,99,255,0.4); }
+  .hero-stat:first-child { grid-column: span 2; background: var(--blue); border-color: var(--blue); }
+  .hero-stat:first-child .stat-num { color: #fff; }
+  .hero-stat:first-child .stat-label { color: rgba(255,255,255,0.75); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 100px 48px; }
+  .section-tag {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 20px;
+  }
+  .section-title em { color: var(--blue); font-style: normal; }
+  .section-sub {
+    font-size: 16px;
+    color: #888;
+    max-width: 560px;
+    margin-bottom: 56px;
+    line-height: 1.7;
+  }
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 48px;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px 28px;
+    transition: border-color 0.25s, transform 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover { border-color: rgba(37,99,255,0.5); transform: translateY(-2px); }
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+  .card:hover::after { transform: scaleX(1); }
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+  .card-desc {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .card-link {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-link::after { content: '→'; transition: transform 0.2s; }
+  .card:hover .card-link::after { transform: translateX(4px); }
+
+  .card.featured {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  .card.featured .card-title { color: #fff; }
+  .card.featured .card-desc { color: rgba(255,255,255,0.7); }
+  .card.featured .card-link { color: #fff; }
+  .card.featured::after { background: #fff; }
+
+  /* TEMPLATES */
+  .template-list { display: flex; flex-direction: column; gap: 12px; }
+  .template-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .template-item:hover { border-color: rgba(37,99,255,0.5); }
+  .template-info { display: flex; align-items: center; gap: 16px; }
+  .template-icon {
+    width: 40px; height: 40px;
+    background: rgba(37,99,255,0.1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .template-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+  }
+  .template-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .template-badge {
+    background: rgba(37,99,255,0.12);
+    color: var(--blue);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ACCORDION */
+  .accordion { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+  .accordion-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .accordion-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .accordion-header:hover { background: rgba(255,255,255,0.03); }
+  .accordion-arrow {
+    color: var(--blue);
+    font-size: 20px;
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .accordion-item.open .accordion-arrow { transform: rotate(45deg); }
+  .accordion-body {
+    display: none;
+    padding: 0 24px 20px;
+    font-size: 14px;
+    color: #888;
+    line-height: 1.7;
+    border-top: 1px solid var(--border);
+  }
+  .accordion-item.open .accordion-body { display: block; padding-top: 16px; }
+
+  /* BENEFITS */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .benefit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .benefit-card:hover { border-color: rgba(37,99,255,0.5); transform: translateY(-2px); }
+  .benefit-emoji { font-size: 36px; margin-bottom: 12px; display: block; }
+  .benefit-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .benefit-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .two-col, .hero { grid-template-columns: 1fr; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 64px 20px; }
+    hr.divider { margin: 0 20px; }
+    .hero { padding: 60px 20px; min-height: auto; }
+    .hero-right { display: none; }
+  }
+
+  /* LIDER SECTION */
+  .lider-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .lider-steps::before {
+    content: '';
+    position: absolute;
+    left: 24px; top: 40px; bottom: 40px;
+    width: 1px;
+    background: var(--border);
+  }
+  .lider-step {
+    display: flex;
+    gap: 28px;
+    padding: 28px 0;
+    position: relative;
+  }
+  .step-num {
+    width: 48px; height: 48px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--blue);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .step-content { padding-top: 8px; }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  .step-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* BIG QUOTE */
+  .big-quote {
+    background: var(--bg3);
+    border-left: 4px solid var(--blue);
+    padding: 32px 36px;
+    border-radius: 0 4px 4px 0;
+    margin: 40px 0;
+  }
+  .big-quote p {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--white);
+    line-height: 1.5;
+  }
+  .big-quote cite {
+    display: block;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: normal;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg3);
+    border-top: 1px solid var(--border);
+    padding: 56px 48px 32px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+  .footer-brand-name span { color: var(--blue); }
+  .footer-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .footer-col-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-links a {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--blue); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .modal-close:hover { border-color: var(--blue); color: var(--blue); }
+  .modal h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+    color: var(--blue);
+  }
+  .modal-meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .modal-body { font-size: 14px; color: #aaa; line-height: 1.8; }
+  .modal-body h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    margin: 20px 0 8px;
+  }
+  .modal-body ul { padding-left: 18px; }
+  .modal-body li { margin-bottom: 6px; }
+  .modal-body .highlight {
+    background: rgba(37,99,255,0.08);
+    border: 1px solid rgba(37,99,255,0.2);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    color: var(--white);
+  }
+  .modal-body .highlight strong { color: var(--blue); }
+
+  /* SCROLL REVEAL */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s, transform 0.55s;
+  }
+  [data-reveal].visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Portal Interno de Pessoas</span>
+    <span>Nutrição Sem Fronteiras</span>
+    <span>Cultura de Alta Performance</span>
+    <span>Paciente no Centro. Nutri no Topo.</span>
+    <span>Liderança com Propósito</span>
+    <span>Templates & Ferramentas</span>
+    <span>Portal Interno de Pessoas</span>
+    <span>Nutrição Sem Fronteiras</span>
+    <span>Cultura de Alta Performance</span>
+    <span>Paciente no Centro. Nutri no Topo.</span>
+    <span>Liderança com Propósito</span>
+    <span>Templates & Ferramentas</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <span class="nav-logo-badge">NSF</span>
+    <span class="nav-logo-text">Portal <span>Pessoas</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#lideres">Líderes</a></li>
+    <li><a href="#templates">Templates</a></li>
+    <li><a href="#departamento">Departamento</a></li>
+    <li><a href="#beneficios">Benefícios</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <span class="nav-badge">🔒 Uso Interno</span>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Portal de Pessoas — NSF</div>
+    <h1>PESSOAS.<br><em>CULTURA.</em><br>RESULTADO.</h1>
+    <p>O hub central de RH da Nutrição Sem Fronteiras. Aqui líderes e colaboradores encontram tudo que precisam para crescer, alinhar e entregar.</p>
+    <div class="hero-ctas">
+      <a href="#lideres" class="btn-primary">Para Líderes →</a>
+      <a href="#templates" class="btn-secondary">Ver Templates</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat">
+      <div class="stat-num">+1700</div>
+      <div class="stat-label">Nutricionistas Transformados</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">3×</div>
+      <div class="stat-label">Ciclos de 1:1 por Trimestre</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">NPS</div>
+      <div class="stat-label">Cultura Medida Mensalmente</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Foco em Desenvolvimento</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- LÍDERES -->
+<section id="lideres">
+  <span class="section-tag">Para Líderes</span>
+  <h2 class="section-title">GUIA DO<br><em>LÍDER NSF</em></h2>
+  <p class="section-sub">Na NSF, liderança não é cargo — é responsabilidade de amplificar o potencial das pessoas e garantir que cada colaborador entregue no seu máximo.</p>
+  <div class="two-col">
+    <div>
+      <div class="big-quote" data-reveal>
+        <p>"Líderes na NSF são multiplicadores de cultura. Seu papel é remover travas, dar contexto e garantir que o time cresça mais rápido do que o mercado."</p>
+        <cite>— Princípios de Liderança NSF</cite>
+      </div>
+      <div class="lider-steps" data-reveal>
+        <div class="lider-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-title">Contexto Antes de Cobrança</div>
+            <div class="step-desc">Antes de cobrar resultado, certifique-se de que o colaborador tem clareza de objetivo, recursos e autonomia. Sem contexto, não há execução.</div>
+          </div>
+        </div>
+        <div class="lider-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-title">Feedback Contínuo, Não Pontual</div>
+            <div class="step-desc">Feedback não é evento — é rotina. Pratique feedback rápido no dia a dia, sem esperar o ciclo formal de avaliação.</div>
+          </div>
+        </div>
+        <div class="lider-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <div class="step-title">1:1 como Ferramenta de Alinhamento</div>
+            <div class="step-desc">Reuniões individuais são obrigatórias. Utilize os templates disponíveis neste portal para garantir consistência e qualidade.</div>
+          </div>
+        </div>
+        <div class="lider-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <div class="step-title">Calibração de Desempenho Trimestral</div>
+            <div class="step-desc">Alinhe com o Departamento de Pessoas a cada trimestre para garantir que avaliações sejam justas e alinhadas à estratégia da empresa.</div>
+          </div>
+        </div>
+        <div class="lider-step">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <div class="step-title">Desenvolva Antes de Desligar</div>
+            <div class="step-desc">Antes de qualquer decisão de desligamento, acione o Plano de Desenvolvimento Individual (PDI) em parceria com RH.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="section-tag">Ferramentas do Líder</span>
+      <div class="cards-grid" style="grid-template-columns: 1fr;" data-reveal>
+        <div class="card featured" onclick="openModal('admissao')">
+          <span class="card-icon">🎯</span>
+          <div class="card-title">Checklist de Admissão</div>
+          <div class="card-desc">Tudo que você precisa fazer nos primeiros 30 dias de um novo colaborador no seu time.</div>
+          <span class="card-link">Ver checklist</span>
+        </div>
+        <div class="card" onclick="openModal('desempenho')">
+          <span class="card-icon">📊</span>
+          <div class="card-title">Ciclo de Desempenho</div>
+          <div class="card-desc">Como conduzir avaliações formais de desempenho: periodicidade, critérios e calibração.</div>
+          <span class="card-link">Saiba mais</span>
+        </div>
+        <div class="card" onclick="openModal('pdi')">
+          <span class="card-icon">🚀</span>
+          <div class="card-title">Plano de Desenvolvimento (PDI)</div>
+          <div class="card-desc">Como montar um PDI eficaz junto com o seu liderado e acompanhar a evolução.</div>
+          <span class="card-link">Acessar guia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TEMPLATES 1:1 -->
+<section id="templates">
+  <span class="section-tag">Templates</span>
+  <h2 class="section-title">TEMPLATES DE<br><em>1:1</em></h2>
+  <p class="section-sub">Use estes modelos para conduzir reuniões individuais de alto impacto. Cada template foi desenhado para um momento diferente da jornada do colaborador.</p>
+  <div class="template-list" data-reveal>
+    <div class="template-item" onclick="openModal('1on1-semanal')">
+      <div class="template-info">
+        <div class="template-icon">🔁</div>
+        <div>
+          <div class="template-name">1:1 Semanal de Acompanhamento</div>
+          <div class="template-meta">30 min • Toda semana • Frequência obrigatória para líderes</div>
+        </div>
+      </div>
+      <span class="template-badge">Download</span>
+    </div>
+    <div class="template-item" onclick="openModal('1on1-mensal')">
+      <div class="template-info">
+        <div class="template-icon">📅</div>
+        <div>
+          <div class="template-name">1:1 Mensal de Desenvolvimento</div>
+          <div class="template-meta">60 min • Todo mês • Foco em carreira e crescimento</div>
+        </div>
+      </div>
+      <span class="template-badge">Download</span>
+    </div>
+    <div class="template-item" onclick="openModal('1on1-feedback')">
+      <div class="template-info">
+        <div class="template-icon">💬</div>
+        <div>
+          <div class="template-name">1:1 de Feedback Formal</div>
+          <div class="template-meta">45 min • Semestral • Avaliação de ciclo</div>
+        </div>
+      </div>
+      <span class="template-badge">Download</span>
+    </div>
+    <div class="template-item" onclick="openModal('1on1-onboarding')">
+      <div class="template-info">
+        <div class="template-icon">🌱</div>
+        <div>
+          <div class="template-name">1:1 de Onboarding (30-60-90 dias)</div>
+          <div class="template-meta">45 min • Primeiros 3 meses • Check-in de integração</div>
+        </div>
+      </div>
+      <span class="template-badge">Download</span>
+    </div>
+    <div class="template-item" onclick="openModal('1on1-pdi')">
+      <div class="template-info">
+        <div class="template-icon">🎯</div>
+        <div>
+          <div class="template-name">1:1 de PDI — Plano de Desenvolvimento</div>
+          <div class="template-meta">60 min • Trimestral • Cocriação do plano</div>
+        </div>
+      </div>
+      <span class="template-badge">Download</span>
+    </div>
+    <div class="template-item" onclick="openModal('1on1-desligamento')">
+      <div class="template-info">
+        <div class="template-icon">🚪</div>
+        <div>
+          <div class="template-name">Entrevista de Desligamento</div>
+          <div class="template-meta">30 min • Quando necessário • Aprendizado organizacional</div>
+        </div>
+      </div>
+      <span class="template-badge">Download</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- DEPARTAMENTO PESSOAS -->
+<section id="departamento">
+  <span class="section-tag">Departamento de Pessoas</span>
+  <h2 class="section-title">COMO<br><em>FUNCIONA</em></h2>
+  <p class="section-sub">O Departamento de Pessoas da NSF é parceiro estratégico de cada área. Conheça nossa estrutura, rituais e como acioná-nos.</p>
+  <div class="cards-grid" data-reveal>
+    <div class="card" onclick="openModal('estrutura')">
+      <span class="card-icon">🏗️</span>
+      <div class="card-title">Estrutura do Time</div>
+      <div class="card-desc">Conheça quem faz parte do time de Pessoas, suas responsabilidades e como entrar em contato.</div>
+      <span class="card-link">Ver estrutura</span>
+    </div>
+    <div class="card" onclick="openModal('rituais')">
+      <span class="card-icon">🔄</span>
+      <div class="card-title">Rituais de Pessoas</div>
+      <div class="card-desc">Calendário de processos: avaliações, pesquisas de clima, town halls, calibrações e revisões de remuneração.</div>
+      <span class="card-link">Ver calendário</span>
+    </div>
+    <div class="card" onclick="openModal('processos')">
+      <span class="card-icon">📋</span>
+      <div class="card-title">Processos & Políticas</div>
+      <div class="card-desc">Políticas de home office, férias, banco de horas, dress code e normas de conduta.</div>
+      <span class="card-link">Ver políticas</span>
+    </div>
+    <div class="card" onclick="openModal('recrutamento')">
+      <span class="card-icon">🔍</span>
+      <div class="card-title">Recrutamento & Seleção</div>
+      <div class="card-desc">Como abrir uma vaga, participar de entrevistas e receber bem um novo colaborador.</div>
+      <span class="card-link">Abrir vaga</span>
+    </div>
+    <div class="card" onclick="openModal('clima')">
+      <span class="card-icon">🌡️</span>
+      <div class="card-title">Pesquisa de Clima</div>
+      <div class="card-desc">Entenda como funciona nossa pesquisa de clima trimestral e como os dados são usados para melhorar o ambiente.</div>
+      <span class="card-link">Ver metodologia</span>
+    </div>
+    <div class="card featured" onclick="openModal('canais')">
+      <span class="card-icon">📢</span>
+      <div class="card-title">Canais de Comunicação</div>
+      <div class="card-desc">Saiba como falar com o time de Pessoas: canal anônimo, agendamento de conversa e suporte urgente.</div>
+      <span class="card-link">Acessar canais</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- BENEFÍCIOS -->
+<section id="beneficios">
+  <span class="section-tag">Benefícios</span>
+  <h2 class="section-title">SEUS<br><em>BENEFÍCIOS</em></h2>
+  <p class="section-sub">Na NSF, benefícios são uma extensão da nossa cultura: cuidamos de quem cuida dos pacientes.</p>
+  <div class="benefits-grid" data-reveal>
+    <div class="benefit-card">
+      <span class="benefit-emoji">🏥</span>
+      <div class="benefit-name">Plano de Saúde</div>
+      <div class="benefit-desc">Cobertura médica e hospitalar com participação da empresa para colaboradores e dependentes.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">🦷</span>
+      <div class="benefit-name">Plano Odontológico</div>
+      <div class="benefit-desc">Plano dental com cobertura completa: consultas, tratamentos e próteses.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">🍽️</span>
+      <div class="benefit-name">Vale Alimentação</div>
+      <div class="benefit-desc">Benefício mensal de alimentação para uso em supermercados e estabelecimentos parceiros.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">🚌</span>
+      <div class="benefit-name">Vale Transporte</div>
+      <div class="benefit-desc">Benefício de transporte público conforme legislação, com complementação da empresa.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">📚</span>
+      <div class="benefit-name">Bolsa Educação</div>
+      <div class="benefit-desc">Apoio financeiro para cursos de graduação, pós-graduação e certificações na área de atuação.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">🏋️</span>
+      <div class="benefit-name">Gympass / Wellhub</div>
+      <div class="benefit-desc">Acesso a academias, estúdios e aplicativos de bem-estar físico e mental.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">🧠</span>
+      <div class="benefit-name">Suporte Psicológico</div>
+      <div class="benefit-desc">Acesso a sessões de terapia com parceiros especializados em saúde mental.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">🏠</span>
+      <div class="benefit-name">Home Office</div>
+      <div class="benefit-desc">Modelo híbrido com flexibilidade para trabalhar de casa conforme política vigente da área.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">🎂</span>
+      <div class="benefit-name">Day Off Aniversário</div>
+      <div class="benefit-desc">Um dia de folga no mês do seu aniversário para celebrar como quiser.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">📈</span>
+      <div class="benefit-name">PLR — Participação nos Lucros</div>
+      <div class="benefit-desc">Programa de participação nos resultados atrelado às metas individuais e coletivas.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">👶</span>
+      <div class="benefit-name">Licença Parental Ampliada</div>
+      <div class="benefit-desc">Licença maternidade e paternidade com prazos acima do exigido pela legislação.</div>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-emoji">🎓</span>
+      <div class="benefit-name">Acesso NSF Academy</div>
+      <div class="benefit-desc">Acesso gratuito à plataforma interna de treinamentos, cursos e conteúdos da NSF.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section id="faq">
+  <span class="section-tag">Dúvidas Frequentes</span>
+  <h2 class="section-title">PERGUNTAS<br><em>FREQUENTES</em></h2>
+  <p class="section-sub">Respondemos as dúvidas mais comuns do dia a dia. Não encontrou o que precisava? Fale com o time de Pessoas.</p>
+  <div class="accordion" data-reveal>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Como solicitar férias?
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        As férias devem ser solicitadas com no mínimo 30 dias de antecedência pelo sistema de RH ou por e-mail ao time de Pessoas. As datas precisam ser aprovadas pelo líder direto e registradas oficialmente. Colaboradores têm direito a 30 dias corridos após cada período aquisitivo de 12 meses.
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Como funciona o home office?
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        O modelo de home office é híbrido e varia por área. O colaborador e seu líder definem em conjunto a frequência presencial mínima conforme necessidade da equipe. A política completa está disponível no documento "Política de Trabalho Remoto NSF" no portal de documentos.
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Como acessar meus contracheques e documentos?
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        Todos os documentos como holerites, informe de rendimentos e declarações estão disponíveis no sistema de RH. Acesse pelo portal interno com seu login corporativo. Em caso de dúvidas, entre em contato com o time de DP (Departamento Pessoal).
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Como reportar uma situação de assédio ou conduta inadequada?
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        A NSF possui um canal de denúncias anônimo disponível 24h. Qualquer colaborador pode reportar situações de assédio moral, sexual, discriminação ou violação dos nossos valores. Todas as denúncias são investigadas com sigilo e imparcialidade. O canal está disponível na seção "Canais de Comunicação" deste portal.
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Como funciona a avaliação de desempenho?
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        As avaliações de desempenho acontecem semestralmente (Junho e Dezembro). O processo inclui autoavaliação, avaliação do líder e calibração com o time de Pessoas. Os resultados embasam decisões de promoção, aumento e PDI. Os ciclos são comunicados com antecedência pelo time de RH.
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Tenho um conflito com meu líder. O que fazer?
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        Primeiro, tente uma conversa direta. Se não resolver, acione o time de Pessoas para uma mediação confidencial. Nossa política é de portas abertas — nenhum colaborador será penalizado por buscar suporte com o RH. Agende uma conversa pelo link na seção "Canais de Comunicação".
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Como funciona a progressão de carreira na NSF?
+        <span class="accordion-arrow">+</span>
+      </div>
+      <div class="accordion-body">
+        A NSF tem trilhas de carreira definidas por área. A progressão é baseada em entrega de resultados, domínio de competências do nível seguinte e disponibilidade de posições. Seu líder e o time de Pessoas apresentam as trilhas no onboarding e revisam anualmente no ciclo de PDI.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">NUTRIÇÃO <span>SEM</span> FRONTEIRAS</div>
+      <p class="footer-desc">Portal interno de Pessoas. Todas as informações são confidenciais e destinadas exclusivamente a colaboradores e líderes da NSF.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Para Líderes</div>
+      <ul class="footer-links">
+        <li><a href="#lideres">Guia do Líder</a></li>
+        <li><a href="#" onclick="openModal('admissao')">Checklist Admissão</a></li>
+        <li><a href="#" onclick="openModal('desempenho')">Ciclo de Desempenho</a></li>
+        <li><a href="#" onclick="openModal('pdi')">PDI</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Templates</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="openModal('1on1-semanal')">1:1 Semanal</a></li>
+        <li><a href="#" onclick="openModal('1on1-mensal')">1:1 Mensal</a></li>
+        <li><a href="#" onclick="openModal('1on1-feedback')">Feedback Formal</a></li>
+        <li><a href="#" onclick="openModal('1on1-onboarding')">Onboarding</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Departamento</div>
+      <ul class="footer-links">
+        <li><a href="#departamento">Estrutura do Time</a></li>
+        <li><a href="#departamento">Políticas</a></li>
+        <li><a href="#beneficios">Benefícios</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Nutrição Sem Fronteiras · Portal Interno de Pessoas</span>
+    <span>Uso restrito a colaboradores</span>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body-content"></div>
+  </div>
+</div>
+
+<script>
+const modalData = {
+  'admissao': {
+    title: 'CHECKLIST DE ADMISSÃO',
+    meta: '30 primeiros dias • Responsabilidade do Líder',
+    body: `
+      <p>Use este checklist para garantir que cada novo colaborador tenha uma experiência de integração de excelência.</p>
+      <h3>📅 Antes do Primeiro Dia</h3>
+      <ul>
+        <li>Solicitar equipamentos ao TI com 5 dias de antecedência</li>
+        <li>Configurar acessos e e-mail corporativo</li>
+        <li>Preparar agenda da primeira semana</li>
+        <li>Comunicar o time sobre o novo integrante</li>
+        <li>Definir buddy (colega-tutor) para os primeiros 30 dias</li>
+      </ul>
+      <h3>🌱 Semana 1 — Imersão</h3>
+      <ul>
+        <li>Apresentação ao time e à empresa</li>
+        <li>Tour pelos valores, missão e cultura NSF</li>
+        <li>Acesso ao portal de Pessoas e sistemas internos</li>
+        <li>1:1 de boas-vindas com o líder direto</li>
+        <li>Apresentação dos benefícios com o time de RH</li>
+      </ul>
+      <h3>📊 30 Dias — Primeiro Check-in</h3>
+      <ul>
+        <li>1:1 de onboarding com template específico</li>
+        <li>Avaliação de alinhamento com expectativas</li>
+        <li>Ajuste de metas e prioridades</li>
+        <li>Feedback mútuo sobre a integração</li>
+      </ul>
+      <div class="highlight"><strong>Lembre-se:</strong> A experiência de onboarding define a percepção do colaborador sobre a empresa pelos próximos anos. Invista nesse momento.</div>
+    `
+  },
+  'desempenho': {
+    title: 'CICLO DE DESEMPENHO',
+    meta: 'Semestral (Junho e Dezembro) • Toda a empresa',
+    body: `
+      <h3>📋 Visão Geral do Ciclo</h3>
+      <p>O ciclo de desempenho NSF acontece duas vezes por ano e serve para reconhecer entregas, identificar gaps e planejar o crescimento de cada colaborador.</p>
+      <h3>⏱️ Etapas do Processo</h3>
+      <ul>
+        <li><strong>Semana 1–2:</strong> Autoavaliação pelo colaborador</li>
+        <li><strong>Semana 3:</strong> Avaliação pelo líder</li>
+        <li><strong>Semana 4:</strong> Calibração com o time de Pessoas</li>
+        <li><strong>Semana 5:</strong> Devolutiva individual (1:1 de Feedback Formal)</li>
+        <li><strong>Semana 6:</strong> Plano de ação / PDI para o próximo ciclo</li>
+      </ul>
+      <h3>🎯 Critérios de Avaliação</h3>
+      <ul>
+        <li>Entrega de resultados e metas (50%)</li>
+        <li>Comportamentos culturais NSF (30%)</li>
+        <li>Competências técnicas do cargo (20%)</li>
+      </ul>
+      <div class="highlight"><strong>Importante:</strong> A nota final deve ser calibrada com o time de Pessoas antes de ser comunicada ao colaborador. Nunca dê uma nota sem passar pelo processo de calibração.</div>
+    `
+  },
+  'pdi': {
+    title: 'PLANO DE DESENVOLVIMENTO INDIVIDUAL',
+    meta: 'PDI • Trimestral • Cocriado com o colaborador',
+    body: `
+      <h3>🎯 O que é o PDI?</h3>
+      <p>O Plano de Desenvolvimento Individual é um documento co-criado entre líder e liderado que define as competências a desenvolver, ações concretas e prazo de entrega.</p>
+      <h3>🛠️ Como Montar um PDI Eficaz</h3>
+      <ul>
+        <li><strong>1. Identifique o gap:</strong> Qual competência ou entrega está abaixo do esperado?</li>
+        <li><strong>2. Defina o objetivo:</strong> Onde queremos chegar em 3 meses?</li>
+        <li><strong>3. Ações concretas:</strong> O que o colaborador vai fazer? (cursos, projetos, mentoria)</li>
+        <li><strong>4. Métricas:</strong> Como vamos medir o progresso?</li>
+        <li><strong>5. Checkpoints:</strong> Datas de revisão intermediária</li>
+      </ul>
+      <h3>⚠️ Erros Comuns a Evitar</h3>
+      <ul>
+        <li>Criar PDI sem ouvir o colaborador</li>
+        <li>Objetivos vagos sem métrica</li>
+        <li>Não revisar no meio do trimestre</li>
+        <li>Usar PDI apenas como punição</li>
+      </ul>
+      <div class="highlight"><strong>Dica:</strong> O PDI mais eficaz é aquele que o próprio colaborador sente como oportunidade, não como ameaça. Construa junto.</div>
+    `
+  },
+  '1on1-semanal': {
+    title: 'TEMPLATE: 1:1 SEMANAL',
+    meta: '30 minutos • Toda semana • Foco em execução',
+    body: `
+      <div class="highlight"><strong>Como usar:</strong> Envie as perguntas abaixo ao colaborador com antecedência e peça que preencha antes da reunião.</div>
+      <h3>🔍 Abertura (5 min)</h3>
+      <ul>
+        <li>Como você está hoje, de 1 a 10? O que levou a essa nota?</li>
+        <li>Tem algo fora do trabalho que está impactando sua energia?</li>
+      </ul>
+      <h3>📊 Revisão da Semana (10 min)</h3>
+      <ul>
+        <li>O que você entregou essa semana que te deixou orgulhoso(a)?</li>
+        <li>O que ficou pra trás e por quê?</li>
+        <li>Tem alguma trava que eu posso remover para você?</li>
+      </ul>
+      <h3>🎯 Próxima Semana (10 min)</h3>
+      <ul>
+        <li>Quais são suas 3 prioridades para a semana que vem?</li>
+        <li>O que você precisa de mim para executar bem?</li>
+      </ul>
+      <h3>💬 Encerramento (5 min)</h3>
+      <ul>
+        <li>Tem algum feedback para mim como líder?</li>
+        <li>Tem algo que você queria dizer e não disse?</li>
+      </ul>
+    `
+  },
+  '1on1-mensal': {
+    title: 'TEMPLATE: 1:1 MENSAL',
+    meta: '60 minutos • Todo mês • Foco em desenvolvimento',
+    body: `
+      <div class="highlight"><strong>Como usar:</strong> Reserve 60 minutos em um ambiente tranquilo. Este é um espaço para conversa profunda — sem distrações.</div>
+      <h3>🌡️ Check-in Geral (10 min)</h3>
+      <ul>
+        <li>Como você está se sentindo no trabalho este mês?</li>
+        <li>O que mais te energizou? O que mais te drenou?</li>
+      </ul>
+      <h3>📈 Revisão do Mês (15 min)</h3>
+      <ul>
+        <li>Quais foram suas maiores conquistas do mês?</li>
+        <li>O que você faria diferente?</li>
+        <li>Como estão suas metas em relação ao trimestre?</li>
+      </ul>
+      <h3>🚀 Desenvolvimento (20 min)</h3>
+      <ul>
+        <li>Em qual competência você quer crescer mais nos próximos 3 meses?</li>
+        <li>O que você está aprendendo atualmente?</li>
+        <li>Tem alguma oportunidade de projeto ou exposição que te interessa?</li>
+      </ul>
+      <h3>🤝 Relação Líder-Liderado (10 min)</h3>
+      <ul>
+        <li>O que eu poderia fazer mais para te apoiar?</li>
+        <li>Tem algum feedback para mim?</li>
+      </ul>
+      <h3>✅ Próximos Passos (5 min)</h3>
+      <ul>
+        <li>Defina 1–2 compromissos concretos para o próximo mês</li>
+      </ul>
+    `
+  },
+  '1on1-feedback': {
+    title: 'TEMPLATE: FEEDBACK FORMAL',
+    meta: '45 minutos • Semestral • Ciclo de avaliação',
+    body: `
+      <div class="highlight"><strong>Importante:</strong> Realize este 1:1 sempre após a calibração com o time de Pessoas. Nunca compartilhe a nota antes do processo oficial.</div>
+      <h3>📋 Contexto (5 min)</h3>
+      <ul>
+        <li>Explique o propósito da reunião e o processo</li>
+        <li>Reforce que é um momento de parceria, não julgamento</li>
+      </ul>
+      <h3>🪞 Autoavaliação (10 min)</h3>
+      <ul>
+        <li>Peça ao colaborador que resuma sua autoavaliação</li>
+        <li>O que ele considera seu maior ponto forte no período?</li>
+        <li>O que ele mesmo reconhece como área de desenvolvimento?</li>
+      </ul>
+      <h3>📊 Devolutiva (20 min)</h3>
+      <ul>
+        <li>Compartilhe os pontos fortes com exemplos concretos</li>
+        <li>Compartilhe os pontos de desenvolvimento com exemplos concretos</li>
+        <li>Apresente a nota final e explique os critérios</li>
+      </ul>
+      <h3>🗺️ Próximos Passos (10 min)</h3>
+      <ul>
+        <li>Quais são as prioridades de desenvolvimento para o próximo ciclo?</li>
+        <li>Agende a reunião de PDI para a semana seguinte</li>
+      </ul>
+    `
+  },
+  '1on1-onboarding': {
+    title: 'TEMPLATE: 1:1 ONBOARDING',
+    meta: '30-60-90 dias • Primeiros 3 meses • Integração',
+    body: `
+      <h3>🌱 Check-in 30 Dias</h3>
+      <ul>
+        <li>O que mais te surpreendeu positivamente até agora?</li>
+        <li>O que foi diferente do que você esperava?</li>
+        <li>Como está sendo sua relação com o time?</li>
+        <li>Tem alguma dificuldade de acesso ou ferramentas?</li>
+        <li>O que eu poderia ter feito melhor na sua integração?</li>
+      </ul>
+      <h3>📈 Check-in 60 Dias</h3>
+      <ul>
+        <li>Como você está se sentindo em relação ao ritmo e às demandas?</li>
+        <li>Quais são suas maiores contribuições até agora?</li>
+        <li>Tem clareza sobre suas metas para os próximos 30 dias?</li>
+        <li>Tem alguma dúvida sobre sua carreira na NSF?</li>
+      </ul>
+      <h3>🎯 Check-in 90 Dias</h3>
+      <ul>
+        <li>Como você avalia sua própria integração?</li>
+        <li>Você se vê crescendo aqui? Por quê?</li>
+        <li>Quais competências você quer desenvolver no próximo trimestre?</li>
+        <li>Vamos construir seu PDI juntos?</li>
+      </ul>
+    `
+  },
+  '1on1-pdi': {
+    title: 'TEMPLATE: 1:1 DE PDI',
+    meta: '60 minutos • Trimestral • Plano de Desenvolvimento',
+    body: `
+      <div class="highlight"><strong>Prepare antes:</strong> Traga o histórico de feedbacks anteriores e as metas do trimestre atual.</div>
+      <h3>🔍 Diagnóstico (15 min)</h3>
+      <ul>
+        <li>Qual competência você mais quer desenvolver nos próximos 3 meses?</li>
+        <li>O que te impede de chegar no próximo nível?</li>
+        <li>Qual projeto ou desafio te ajudaria a crescer agora?</li>
+      </ul>
+      <h3>🎯 Definição de Objetivos (15 min)</h3>
+      <ul>
+        <li>Defina 1–3 objetivos de desenvolvimento (não mais)</li>
+        <li>Para cada objetivo: como saberemos que foi alcançado?</li>
+        <li>Qual é o prazo?</li>
+      </ul>
+      <h3>🛠️ Plano de Ação (20 min)</h3>
+      <ul>
+        <li>Quais ações concretas (cursos, projetos, shadowing, leituras)?</li>
+        <li>Qual suporte você precisa de mim?</li>
+        <li>Qual suporte do time de Pessoas pode ajudar?</li>
+      </ul>
+      <h3>✅ Formalização (10 min)</h3>
+      <ul>
+        <li>Registre o PDI no sistema de RH</li>
+        <li>Defina a data do próximo check-in de PDI (45 dias)</li>
+      </ul>
+    `
+  },
+  '1on1-desligamento': {
+    title: 'ENTREVISTA DE DESLIGAMENTO',
+    meta: '30 minutos • Quando necessário • Aprendizado',
+    body: `
+      <div class="highlight"><strong>Importante:</strong> A entrevista de desligamento deve ser conduzida pelo time de Pessoas, não pelo líder direto. Solicite ao RH a condução deste processo.</div>
+      <h3>💬 Perguntas Padrão</h3>
+      <ul>
+        <li>O que motivou sua decisão de sair?</li>
+        <li>O que mais você gostou de trabalhar na NSF?</li>
+        <li>O que poderia ter sido diferente para você ficar?</li>
+        <li>Como foi sua experiência com sua liderança direta?</li>
+        <li>O que a NSF poderia melhorar como empresa?</li>
+        <li>Você recomendaria a NSF como local de trabalho? Por quê?</li>
+      </ul>
+      <h3>📊 Uso dos Dados</h3>
+      <ul>
+        <li>As respostas são consolidadas trimestralmente</li>
+        <li>Dados são compartilhados anonimamente com a liderança</li>
+        <li>Servem como insumo para melhorias de cultura e gestão</li>
+      </ul>
+    `
+  },
+  'estrutura': {
+    title: 'ESTRUTURA DO TIME DE PESSOAS',
+    meta: 'Departamento de Pessoas NSF',
+    body: `
+      <h3>👥 Time de Pessoas</h3>
+      <ul>
+        <li><strong>Head de Pessoas</strong> — Estratégia, cultura e liderança do departamento</li>
+        <li><strong>BP de RH (Business Partner)</strong> — Parceiro estratégico por área de negócio</li>
+        <li><strong>Especialista em Recrutamento</strong> — Atração, seleção e onboarding</li>
+        <li><strong>Analista de Departamento Pessoal</strong> — Folha, férias, admissões e documentação</li>
+        <li><strong>Analista de T&D</strong> — Treinamentos, PDI e desenvolvimento</li>
+      </ul>
+      <h3>📧 Como Acionar</h3>
+      <ul>
+        <li><strong>E-mail geral:</strong> pessoas@nsf.com.br</li>
+        <li><strong>Canal Slack:</strong> #time-de-pessoas</li>
+        <li><strong>Canal anônimo:</strong> disponível no link fixado no Slack</li>
+        <li><strong>Urgências:</strong> contate o BP da sua área diretamente</li>
+      </ul>
+      <div class="highlight"><strong>SLA de resposta:</strong> Respondemos em até 24h úteis para questões gerais e em até 2h para urgências.</div>
+    `
+  },
+  'rituais': {
+    title: 'RITUAIS DE PESSOAS',
+    meta: 'Calendário Anual · Atualizado em 2025',
+    body: `
+      <h3>📅 Rituais Mensais</h3>
+      <ul>
+        <li><strong>Pesquisa de Pulso:</strong> 1ª segunda-feira do mês — 3 perguntas rápidas de NPS interno</li>
+        <li><strong>All Hands NSF:</strong> Última sexta do mês — update de resultados e cultura</li>
+        <li><strong>1:1 com RH:</strong> disponível para qualquer colaborador sob demanda</li>
+      </ul>
+      <h3>📊 Rituais Trimestrais</h3>
+      <ul>
+        <li><strong>Calibração de Desempenho:</strong> Líderes + RH revisam time</li>
+        <li><strong>Revisão de PDIs:</strong> Acompanhamento dos planos de desenvolvimento</li>
+        <li><strong>Pesquisa de Clima Completa:</strong> Q2 e Q4</li>
+      </ul>
+      <h3>🎯 Rituais Semestrais</h3>
+      <ul>
+        <li><strong>Ciclo de Avaliação:</strong> Junho e Dezembro</li>
+        <li><strong>Revisão de Remuneração:</strong> Após ciclo de avaliação</li>
+        <li><strong>Planning de Carreira:</strong> Alinhamento de trilhas e promoções</li>
+      </ul>
+    `
+  },
+  'processos': {
+    title: 'PROCESSOS & POLÍTICAS',
+    meta: 'Versão 2025.1 — Aprovado pela Diretoria',
+    body: `
+      <h3>🏠 Política de Trabalho Remoto</h3>
+      <ul>
+        <li>Modelo híbrido definido por área (2–3 dias presenciais/semana para a maioria)</li>
+        <li>Equipamentos fornecidos pela empresa para home office</li>
+        <li>Ajuste de internet não é reembolsado (incluso no pacote de benefícios)</li>
+      </ul>
+      <h3>🌴 Férias e Folgas</h3>
+      <ul>
+        <li>Solicitação com 30 dias de antecedência mínima</li>
+        <li>Aprovação pelo líder + registro no sistema de RH</li>
+        <li>Day off de aniversário: utilizar no mês do aniversário</li>
+      </ul>
+      <h3>⏰ Banco de Horas</h3>
+      <ul>
+        <li>Compensação de horas extras deve ocorrer em até 30 dias</li>
+        <li>Horas extras acima de 10h/mês precisam de aprovação prévia do líder</li>
+      </ul>
+      <h3>👔 Dress Code</h3>
+      <ul>
+        <li>Dias de escritório: casual profissional</li>
+        <li>Reuniões com clientes ou eventos externos: alinhado com o líder</li>
+        <li>Reuniões por vídeo: apresentável e com fundo neutro</li>
+      </ul>
+    `
+  },
+  'recrutamento': {
+    title: 'RECRUTAMENTO & SELEÇÃO',
+    meta: 'Processo padrão NSF · Para líderes',
+    body: `
+      <h3>📝 Como Abrir uma Vaga</h3>
+      <ul>
+        <li>Preencha o formulário de requisição de vaga (link no canal #rh-vagas)</li>
+        <li>Inclua: cargo, nível, salário pretendido, justificativa e perfil desejado</li>
+        <li>Aprovação do seu gestor direto e Head de Pessoas</li>
+        <li>SLA de início do processo: até 5 dias úteis após aprovação</li>
+      </ul>
+      <h3>🔍 Etapas do Processo Seletivo</h3>
+      <ul>
+        <li><strong>Triagem:</strong> RH faz análise inicial de currículos</li>
+        <li><strong>Entrevista RH:</strong> Fit cultural e aderência ao perfil</li>
+        <li><strong>Entrevista Técnica:</strong> Conduzida pelo líder da área</li>
+        <li><strong>Case/Teste:</strong> Quando aplicável</li>
+        <li><strong>Entrevista Final:</strong> Com Head da área e/ou RH</li>
+        <li><strong>Proposta e admissão</strong></li>
+      </ul>
+      <h3>✅ Papel do Líder</h3>
+      <ul>
+        <li>Participar das entrevistas técnicas com pontualidade</li>
+        <li>Dar feedback ao RH em até 24h após cada entrevista</li>
+        <li>Garantir uma experiência respeitosa para todos os candidatos</li>
+      </ul>
+    `
+  },
+  'clima': {
+    title: 'PESQUISA DE CLIMA',
+    meta: 'Trimestral · Anônima · eNPS + Dimensões',
+    body: `
+      <h3>🌡️ O que medimos?</h3>
+      <ul>
+        <li><strong>eNPS:</strong> "De 0 a 10, você recomendaria a NSF como local de trabalho?"</li>
+        <li><strong>Liderança:</strong> Qualidade de gestão e feedback</li>
+        <li><strong>Clareza:</strong> Objetivos, papéis e expectativas</li>
+        <li><strong>Pertencimento:</strong> Inclusão e cultura</li>
+        <li><strong>Crescimento:</strong> Oportunidades de desenvolvimento</li>
+        <li><strong>Bem-estar:</strong> Equilíbrio e saúde mental</li>
+      </ul>
+      <h3>📊 Como os dados são usados</h3>
+      <ul>
+        <li>Resultados compartilhados com líderes em até 15 dias</li>
+        <li>Planos de ação definidos por área com RH</li>
+        <li>Acompanhamento na reunião de All Hands</li>
+      </ul>
+      <div class="highlight"><strong>Garantia de anonimato:</strong> Resultados com menos de 5 respondentes não são divulgados por área para proteger a identidade dos colaboradores.</div>
+    `
+  },
+  'canais': {
+    title: 'CANAIS DE COMUNICAÇÃO',
+    meta: 'Departamento de Pessoas · Todos os colaboradores',
+    body: `
+      <h3>📢 Canais Disponíveis</h3>
+      <ul>
+        <li><strong>E-mail:</strong> pessoas@nsf.com.br — Para solicitações formais e documentação</li>
+        <li><strong>Slack #time-de-pessoas:</strong> Para dúvidas rápidas e comunicados</li>
+        <li><strong>Agendamento 1:1 com RH:</strong> Calendly disponível no Slack (pin)</li>
+        <li><strong>Canal Anônimo:</strong> Para feedbacks, denúncias e sugestões sem identificação</li>
+      </ul>
+      <h3>🚨 Canal Anônimo — Como Funciona</h3>
+      <ul>
+        <li>100% anônimo — não rastreamos IP ou identidade</li>
+        <li>Respondido em até 72h úteis</li>
+        <li>Uso para: assédio, conduta inadequada, sugestões, feedbacks sobre liderança</li>
+        <li>Todas as denúncias são investigadas com seriedade</li>
+      </ul>
+      <div class="highlight"><strong>Nenhum colaborador será penalizado</strong> por utilizar qualquer canal de comunicação com o time de Pessoas. Nossa política é de total proteção a quem se manifesta.</div>
+    `
+  }
+};
+
+function openModal(id) {
+  const data = modalData[id];
+  if (!data) return;
+  document.getElementById('modal-body-content').innerHTML = `
+    <h2>${data.title}</h2>
+    <div class="modal-meta">${data.meta}</div>
+    <div class="modal-body">${data.body}</div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
